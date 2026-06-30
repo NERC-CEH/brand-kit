@@ -1,0 +1,163 @@
+# UKCEH brand spec.
+#
+# Reference:
+#   https://posit-dev.github.io/brand-yml/brand/      (full spec)
+#   https://quarto.org/docs/authoring/brand.html      (Quarto-supported subset)
+
+meta:
+  name:
+    full: UK Centre for Ecology & Hydrology
+    short: UKCEH
+  link:
+    home: https://www.ceh.ac.uk/
+    github: https://github.com/nerc-ceh
+    linkedin: https://www.linkedin.com/company/uk-centre-for-ecology-hydrology/
+  description: |
+    The UK Centre for Ecology & Hydrology (UKCEH) is a leading independent research institute dedicated to understanding and transforming how we interact with the natural world. With over 600 researchers, we tackle the urgent environmental challenges of our time, such as climate change and biodiversity loss. Our evidence-based insights empower governments, businesses, and communities to make informed decisions, shaping a future where both nature and people thrive.
+
+logo:
+  images:
+    logo-light:
+      path: logos/logo-light.svg
+      alt: UK Centre for Ecology & Hydrology logo
+    logo-dark:
+      path: logos/logo-dark.svg
+      alt: UK Centre for Ecology & Hydrology logo
+    icon:
+      path: logos/icon.png
+      alt: UKCEH icon
+    # Monochrome `fill:currentColor` vectors. These inherit the surrounding text colour.
+    icon-mono:
+      path: logos/icon.svg
+      alt: UKCEH icon
+    logo-mono:
+      path: logos/logo-mono.svg
+      alt: UK Centre for Ecology & Hydrology logo
+  medium:
+    light: logo-light
+    dark: logo-dark
+    # TODO: decide which variants to use for small/large
+  #   small: icon                 # compact mark: favicon, collapsed navbar
+  #   large:                      # full logo + tagline for splash/title pages
+  #     light: logo-tagline-light
+  #     dark: logo-tagline-dark
+
+color:
+  palette:
+    black: "#000000"
+    white: "#FFFFFF"
+    air: "#D6EAE6"
+    water: "#477AE2"
+    land: "#90A968"
+    earth: "#D7B7AA"
+    data: "#DBFE52"
+
+    # Tints at ~75% / 50% / 25% opacity.
+    # NOTE: alpha tints composite against whatever is behind them, so they
+    # look different over the light vs. dark background. For a consistent
+    # lighter shade, need to switch to solid hex mixed toward white.
+    air-75: "#D6EAE6BF"
+    water-75: "#477AE2BF"
+    land-75: "#90A968BF"
+    earth-75: "#D7B7AABF"
+    data-75: "#DBFE52BF"
+    air-50: "#D6EAE680"
+    water-50: "#477AE280"
+    land-50: "#90A96880"
+    earth-50: "#D7B7AA80"
+    data-50: "#DBFE5280"
+    air-25: "#D6EAE640"
+    water-25: "#477AE240"
+    land-25: "#90A96840"
+    earth-25: "#D7B7AA40"
+    data-25: "#DBFE5240"
+
+    # NOT official brand colours (code blocks etc.).
+    charcoal: "#333333"
+    light-grey: "#EAEFEC"
+
+  # Text colour
+  foreground:
+    light: black
+    dark: white
+  # Background colour
+  background:
+    light: white
+    dark: black
+  # Hyperlinks and active states
+  primary:
+    light: water
+    dark: data
+  # Block quotes and figure captions
+  secondary:
+    light: black
+    dark: white
+  # Third accent (e.g. tertiary buttons, secondary highlights)
+  tertiary:
+    light: water
+    dark: water
+  # Positive / confirmation states
+  success:
+    light: land
+    dark: data
+  # Informational states
+  info:
+    light: water
+    dark: water
+  # Cautionary states - probably should be an amber/yellow
+  warning:
+    light: data
+    dark: data
+  # TODO: the UKCEH palette has no red. This is a placeholder.
+  danger:
+    light: "#C8102E"
+    dark: "#C8102E"
+  # Light/dark neutral UI fills (e.g. light/dark buttons, surfaces)
+  light: light-grey
+  dark: charcoal
+
+typography:
+  # NOTE: The brand guidelines advocate Arial. Arimo is Apache-licensed and metric-compatible
+  # with Arial. Served via Bunny Fonts (GDPR-clean Google Fonts mirror).
+  fonts:
+    - source: bunny
+      family: Arimo
+      weight: [400, 700]
+      style: [normal, italic]
+    # Monospace sibling of Arimo (same Croscore family, Courier-metric).
+    - source: bunny
+      family: Cousine
+      weight: [400, 700]
+      style: [normal, italic]
+
+  base:
+    family: Arimo
+
+  headings:
+    family: Arimo
+    color:
+      light: black
+      dark: white
+
+  monospace:
+    family: Cousine
+
+  monospace-inline:
+    color:
+      light: black
+      dark: white
+    background-color:
+      light: light-grey
+      dark: charcoal
+
+  monospace-block:
+    color:
+      light: black
+      dark: white
+    background-color:
+      light: light-grey
+      dark: charcoal
+
+  link:
+    decoration: underline  # or "none"
+

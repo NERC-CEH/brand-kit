@@ -1,0 +1,101 @@
+/* AUTO-GENERATED from _brand.yml by generate_css.py — DO NOT EDIT. */
+
+@import url("https://fonts.bunny.net/css?family=arimo:400,400i,700,700i|cousine:400,400i,700,700i&display=swap");
+
+:root {
+  /* palette */
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --brand-air: #D6EAE6;
+  --brand-water: #477AE2;
+  --brand-land: #90A968;
+  --brand-earth: #D7B7AA;
+  --brand-data: #DBFE52;
+  --brand-air-75: #D6EAE6BF;
+  --brand-water-75: #477AE2BF;
+  --brand-land-75: #90A968BF;
+  --brand-earth-75: #D7B7AABF;
+  --brand-data-75: #DBFE52BF;
+  --brand-air-50: #D6EAE680;
+  --brand-water-50: #477AE280;
+  --brand-land-50: #90A96880;
+  --brand-earth-50: #D7B7AA80;
+  --brand-data-50: #DBFE5280;
+  --brand-air-25: #D6EAE640;
+  --brand-water-25: #477AE240;
+  --brand-land-25: #90A96840;
+  --brand-earth-25: #D7B7AA40;
+  --brand-data-25: #DBFE5240;
+  --brand-charcoal: #333333;
+  --brand-light-grey: #EAEFEC;
+
+  /* semantic roles + typography (light) */
+  --brand-foreground: var(--brand-black);
+  --brand-background: var(--brand-white);
+  --brand-primary: var(--brand-water);
+  --brand-secondary: var(--brand-black);
+  --brand-tertiary: var(--brand-water);
+  --brand-success: var(--brand-land);
+  --brand-info: var(--brand-water);
+  --brand-warning: var(--brand-data);
+  --brand-danger: #C8102E;
+  --brand-light: var(--brand-light-grey);
+  --brand-dark: var(--brand-charcoal);
+  --brand-font-base: "Arimo", Arial, sans-serif;
+  --brand-font-headings: "Arimo", Arial, sans-serif;
+  --brand-font-monospace: "Cousine", "Courier New", monospace;
+  --brand-headings-color: var(--brand-black);
+  --brand-code-color: var(--brand-black);
+  --brand-code-background: var(--brand-light-grey);
+  --brand-link-decoration: underline;
+}
+
+/* dark mode — OS preference (for consumers without a manual toggle) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-foreground: var(--brand-white);
+    --brand-background: var(--brand-black);
+    --brand-primary: var(--brand-data);
+    --brand-secondary: var(--brand-white);
+    --brand-tertiary: var(--brand-water);
+    --brand-success: var(--brand-data);
+    --brand-info: var(--brand-water);
+    --brand-warning: var(--brand-data);
+    --brand-danger: #C8102E;
+    --brand-headings-color: var(--brand-white);
+    --brand-code-color: var(--brand-white);
+    --brand-code-background: var(--brand-charcoal);
+  }
+}
+
+/* light mode — Material/Zensical explicit toggle */
+[data-md-color-scheme="default"] {
+  --brand-foreground: var(--brand-black);
+  --brand-background: var(--brand-white);
+  --brand-primary: var(--brand-water);
+  --brand-secondary: var(--brand-black);
+  --brand-tertiary: var(--brand-water);
+  --brand-success: var(--brand-land);
+  --brand-info: var(--brand-water);
+  --brand-warning: var(--brand-data);
+  --brand-danger: #C8102E;
+  --brand-headings-color: var(--brand-black);
+  --brand-code-color: var(--brand-black);
+  --brand-code-background: var(--brand-light-grey);
+}
+
+/* dark mode — Material/Zensical explicit toggle */
+[data-md-color-scheme="slate"] {
+  --brand-foreground: var(--brand-white);
+  --brand-background: var(--brand-black);
+  --brand-primary: var(--brand-data);
+  --brand-secondary: var(--brand-white);
+  --brand-tertiary: var(--brand-water);
+  --brand-success: var(--brand-data);
+  --brand-info: var(--brand-water);
+  --brand-warning: var(--brand-data);
+  --brand-danger: #C8102E;
+  --brand-headings-color: var(--brand-white);
+  --brand-code-color: var(--brand-white);
+  --brand-code-background: var(--brand-charcoal);
+}
