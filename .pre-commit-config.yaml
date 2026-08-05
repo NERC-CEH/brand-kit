@@ -1,8 +1,6 @@
 # Pre-commit hooks for brand-kit.
 #
-# The most important hook is `brand-css-up-to-date`: it re-runs the generator in
-# --check mode and fails the commit if brand.css doesn't match what _brand.yml
-# would produce.
+# The generated artifacts are checked against _brand.yml before every commit.
 
 repos:
   - repo: local
@@ -15,6 +13,14 @@ repos:
         # Run whenever the source, the generator, or the output changes.
         files: ^(_brand\.yml|generate_css\.py|brand\.css)$
         # If this fails, run `uv run generate_css.py` and commit the result.
+
+      - id: brand-typst-up-to-date
+        name: brand.typ is in sync with _brand.yml
+        entry: uv run generate_typst.py --check
+        language: system
+        pass_filenames: false
+        files: ^(_brand\.yml|generate_typst\.py|brand\.typ)$
+        # If this fails, run `uv run generate_typst.py` and commit the result.
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.18
