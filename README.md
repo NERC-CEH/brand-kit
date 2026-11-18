@@ -15,6 +15,8 @@ In particular, it supports Quarto and Shiny (via the `_brand.yml` mechanism), an
 | `logos/` | Logo assets — coloured SVG wordmarks (`logo-light`, `logo-dark`) for Quarto's light/dark slots, plus `fill:currentColor` monochrome vectors (`icon.svg`, `logo-mono.svg`) that adapt to text colour when inlined, and PNG raster (`icon.png`). |
 | `generate_css.py` | Generator: `_brand.yml` → `brand.css`. PEP 723 script, run with `uv`. |
 | `brand.css` | CSS custom properties + Bunny Fonts `@import`, for non-Sass consumers. **Automatically generated.** |
+| `generate_marimo_css.py` | Generator: `_brand.yml` → `brand-marimo.css`. PEP 723 script, run with `uv`. |
+| `brand-marimo.css` | Self-contained stylesheet for marimo notebooks and apps. **Automatically generated.** |
 | `generate_typst.py` | Generator: `_brand.yml` → `brand.typ`. PEP 723 script, run with `uv`. |
 | `brand.typ` | Typst `brand` namespace for branded document packages. **Automatically generated.** |
 | `.pre-commit-config.yaml` | Enforces generated files stay in sync; lints/formats the generators. |
@@ -41,11 +43,12 @@ The generator scripts are [PEP 723](https://peps.python.org/pep-0723/) scripts a
 2. Regenerate the derived files:
    ```sh
    uv run generate_css.py
+   uv run generate_marimo_css.py
    uv run generate_typst.py
    ```
-3. Commit `_brand.yml` and both regenerated files.
+3. Commit `_brand.yml` and the regenerated files.
 
-The pre-commit hooks reject a commit where either generated file doesn't match what `_brand.yml` would produce.
+The pre-commit hooks reject a commit where any generated file doesn't match what `_brand.yml` would produce.
 
 > [!IMPORTANT] `_brand.yml` is the *only* place brand facts are authored. `brand.css` and `brand.typ` are generated from it; do not hand-edit them!
 
@@ -92,6 +95,32 @@ They have no Sass pipeline, so the brand is delivered as CSS custom properties.
    ```
 
 `brand.css` ships dark-mode values under both `@media (prefers-color-scheme: dark)` and `[data-md-color-scheme="slate"]`, so Material/Zensical dark mode picks up brand colours whether toggled manually or by OS preference.
+
+### marimo
+
+marimo consumes the generated `brand-marimo.css`.
+It carries the same `--brand-*` variables as `brand.css`, plus a mapping onto marimo's theme variables (fonts, background, foreground, primary, links).
+It is a separate file because marimo switches theme with a `dark` class on `<body>` rather than following the OS preference, so its dark values are keyed on that class instead of `prefers-color-scheme`.
+
+marimo's `css_file` must be a local path, so add a one-line stylesheet next to the notebook that imports the pinned file from jsDelivr:
+
+```css
+/* brand.css */
+@import url("https://cdn.jsdelivr.net/gh/NERC-CEH/brand-kit@v1.0.0/brand-marimo.css");
+```
+
+```python
+app = marimo.App(css_file="brand.css")
+```
+
+Use jsDelivr rather than `raw.githubusercontent.com`, which serves files as `text/plain` and is refused by browsers as a stylesheet.
+This also works for `marimo export html-wasm`, since the browser fetches the stylesheet when the page loads.
+For offline use, vendor `brand-marimo.css` itself and point `css_file` at it.
+
+Logos can be loaded the same way, e.g. `mo.image("https://cdn.jsdelivr.net/gh/NERC-CEH/brand-kit@v1.0.0/logos/icon.svg")`.
+To have a logo follow the text colour in light and dark mode, inline `logos/logo-mono.svg` or `logos/icon.svg` with `mo.Html(...)`.
+
+The text colour on `primary` (`--brand-on-primary`) is not a brand.yml field; the generator picks whichever of the foreground and background colours has the higher contrast against `primary`.
 
 ### Typst packages
 
