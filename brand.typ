@@ -157,18 +157,38 @@
         path: "logos/logo-dark.svg",
         alt: "UK Centre for Ecology & Hydrology logo",
       ),
-      icon: (
-        path: "logos/icon.png",
-        alt: "UKCEH icon",
+      logo_light_png: (
+        path: "logos/logo-light.png",
+        alt: "UK Centre for Ecology & Hydrology logo",
+      ),
+      logo_dark_png: (
+        path: "logos/logo-dark.png",
+        alt: "UK Centre for Ecology & Hydrology logo",
+      ),
+      icon_light: (
+        path: "logos/icon-light.png",
+        alt: "UKCEH",
+      ),
+      icon_dark: (
+        path: "logos/icon-dark.png",
+        alt: "UKCEH",
       ),
       icon_mono: (
         path: "logos/icon.svg",
-        alt: "UKCEH icon",
+        alt: "UKCEH",
       ),
       logo_mono: (
         path: "logos/logo-mono.svg",
         alt: "UK Centre for Ecology & Hydrology logo",
       ),
+      favicon: (
+        path: "logos/favicon.svg",
+        alt: "UKCEH",
+      ),
+    ),
+    small: (
+      light: "icon_light",
+      dark: "icon_dark",
     ),
     medium: (
       light: "logo_light",

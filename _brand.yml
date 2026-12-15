@@ -23,24 +23,39 @@ logo:
     logo-dark:
       path: logos/logo-dark.svg
       alt: UK Centre for Ecology & Hydrology logo
-    icon:
-      path: logos/icon.png
-      alt: UKCEH icon
+    # PNGs are generated from the SVGs by generate_png.py.
+    logo-light-png:
+      path: logos/logo-light.png
+      alt: UK Centre for Ecology & Hydrology logo
+    logo-dark-png:
+      path: logos/logo-dark.png
+      alt: UK Centre for Ecology & Hydrology logo
+    icon-light:
+      path: logos/icon-light.png
+      alt: UKCEH
+    icon-dark:
+      path: logos/icon-dark.png
+      alt: UKCEH
     # Monochrome `fill:currentColor` vectors. These inherit the surrounding text colour.
     icon-mono:
       path: logos/icon.svg
-      alt: UKCEH icon
+      alt: UKCEH
     logo-mono:
       path: logos/logo-mono.svg
       alt: UK Centre for Ecology & Hydrology logo
+    # Browser-tab icon: black, or white when the browser is in dark mode.
+    favicon:
+      path: logos/favicon.svg
+      alt: UKCEH
+  # Compact mark: favicon, collapsed navbar.
+  small:
+    light: icon-light
+    dark: icon-dark
   medium:
     light: logo-light
     dark: logo-dark
-    # TODO: decide which variants to use for small/large
-  #   small: icon                 # compact mark: favicon, collapsed navbar
-  #   large:                      # full logo + tagline for splash/title pages
-  #     light: logo-tagline-light
-  #     dark: logo-tagline-dark
+  # `large` (full logo + tagline for splash/title pages) is unset until a
+  # tagline logo exists.
 
 color:
   palette:
