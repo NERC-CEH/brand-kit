@@ -124,6 +124,11 @@ Two things to know when reading `brand`:
   #image(brand.logos.images.at(brand.logos.medium.light).path)
   ```
 
+## Licence
+
+The code and brand definitions in this repository (the generator scripts, `_brand.yml`, `brand.css` and `brand.typ`) are released under the [MIT licence](LICENSE).
+The logos in `logos/` are UKCEH trade marks and are not covered by it: see [`logos/NOTICE.md`](logos/NOTICE.md).
+
 ## Contact / questions
 
 Please leave an issue or email me (Joe).
