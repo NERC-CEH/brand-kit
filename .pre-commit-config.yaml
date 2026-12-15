@@ -22,6 +22,14 @@ repos:
         files: ^(_brand\.yml|generate_typst\.py|brand\.typ)$
         # If this fails, run `uv run generate_typst.py` and commit the result.
 
+      - id: logo-pngs-up-to-date
+        name: logo PNGs are in sync with their SVGs
+        entry: uv run generate_png.py --check
+        language: system
+        pass_filenames: false
+        files: ^(logos/.*\.(svg|png)|generate_png\.py)$
+        # If this fails, run `uv run generate_png.py` and commit the result.
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.18
     hooks:

@@ -12,11 +12,12 @@ In particular, it supports Quarto and Shiny (via the `_brand.yml` mechanism), an
 | Path | What it is |
 |---|---|
 | `_brand.yml` | Colours, typography, logo references. The source of truth. |
-| `logos/` | Logo assets — coloured SVG wordmarks (`logo-light`, `logo-dark`) for Quarto's light/dark slots, plus `fill:currentColor` monochrome vectors (`icon.svg`, `logo-mono.svg`) that adapt to text colour when inlined, and PNG raster (`icon.png`). |
+| `logos/` | Logo assets — coloured SVG wordmarks (`logo-light`, `logo-dark`) for Quarto's light/dark slots, plus `fill:currentColor` monochrome vectors (`icon.svg`, `logo-mono.svg`) that adapt to text colour when inlined, a favicon (`favicon.svg`) that switches between black and white with the browser's colour scheme, and PNG versions of the logo and icon (`logo-light.png`, `logo-dark.png`, `icon-light.png`, `icon-dark.png`). All are cropped tight to the artwork, with no clear space. |
 | `generate_css.py` | Generator: `_brand.yml` → `brand.css`. PEP 723 script, run with `uv`. |
 | `brand.css` | CSS custom properties + Bunny Fonts `@import`, for non-Sass consumers. **Automatically generated.** |
 | `generate_typst.py` | Generator: `_brand.yml` → `brand.typ`. PEP 723 script, run with `uv`. |
 | `brand.typ` | Typst `brand` namespace for branded document packages. **Automatically generated.** |
+| `generate_png.py` | Generator: the logo and icon SVGs → their PNG versions in `logos/`. PEP 723 script, run with `uv`. |
 | `.pre-commit-config.yaml` | Enforces generated files stay in sync; lints/formats the generators. |
 
 
@@ -33,7 +34,7 @@ pre-commit install
 ```
 
 That's it.
-The generator scripts are [PEP 723](https://peps.python.org/pep-0723/) scripts and `uv` resolves their dependencies (just `pyyaml`) automatically.
+The generator scripts are [PEP 723](https://peps.python.org/pep-0723/) scripts and `uv` resolves their dependencies (`pyyaml`, and `resvg-py` and `pillow` for the PNGs) automatically.
 
 ### Editing the brand
 
@@ -46,6 +47,12 @@ The generator scripts are [PEP 723](https://peps.python.org/pep-0723/) scripts a
 3. Commit `_brand.yml` and both regenerated files.
 
 The pre-commit hooks reject a commit where either generated file doesn't match what `_brand.yml` would produce.
+
+### Editing the logos
+
+The SVGs in `logos/` are the source; the PNGs are generated from them.
+After changing an SVG, run `uv run generate_png.py` and commit the SVG with the regenerated PNGs.
+The pre-commit hooks reject a commit where a PNG doesn't match its SVG.
 
 > [!IMPORTANT] `_brand.yml` is the *only* place brand facts are authored. `brand.css` and `brand.typ` are generated from it; do not hand-edit them!
 
@@ -111,7 +118,7 @@ The namespace includes `meta`, `logos`, `colors`, `roles`, and `typography`. YAM
 Two things to know when reading `brand`:
 
 - Most roles carry a light/dark pair (`brand.roles.primary.light`), but `brand.roles.light` and `brand.roles.dark` are *neutral UI fills* and are single colours, not pairs.
-- `brand.logos.medium` (and `small`/`large`, once set) names an entry of `brand.logos.images`, already normalised, so it can be looked up directly:
+- `brand.logos.small` and `brand.logos.medium` (and `large`, once set) name an entry of `brand.logos.images`, already normalised, so it can be looked up directly:
 
   ```typst
   #image(brand.logos.images.at(brand.logos.medium.light).path)
