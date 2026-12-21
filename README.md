@@ -120,6 +120,12 @@ For offline use, vendor `brand-marimo.css` itself and point `css_file` at it.
 Logos can be loaded the same way, e.g. `mo.image("https://cdn.jsdelivr.net/gh/NERC-CEH/brand-kit@v1.0.0/logos/icon.svg")`.
 To have a logo follow the text colour in light and dark mode, inline `logos/logo-mono.svg` or `logos/icon.svg` with `mo.Html(...)`.
 
+> [!WARNING]
+> Don't choose colours from `mo.app_meta().theme`.
+> It reports the server's configured theme, not what the viewer sees: `?theme=dark` on the URL switches the page but not `app_meta()`, `theme = "system"` always reports `"light"`, and a change in the editor settings only reaches cells that run again.
+> `brand-marimo.css` follows the page's actual theme, but colours set from Python (chart series, axis and label colours) do not.
+> Use colours that read on both light and dark backgrounds, and leave chart foreground and background colours unset.
+
 The text colour on `primary` (`--brand-on-primary`) is not a brand.yml field; the generator picks whichever of the foreground and background colours has the higher contrast against `primary`.
 
 ### Typst packages
