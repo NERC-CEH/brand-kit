@@ -14,6 +14,14 @@ repos:
         files: ^(_brand\.yml|generate_css\.py|brand\.css)$
         # If this fails, run `uv run generate_css.py` and commit the result.
 
+      - id: brand-marimo-css-up-to-date
+        name: brand-marimo.css is in sync with _brand.yml
+        entry: uv run generate_marimo_css.py --check
+        language: system
+        pass_filenames: false
+        files: ^(_brand\.yml|generate_css\.py|generate_marimo_css\.py|brand-marimo\.css)$
+        # If this fails, run `uv run generate_marimo_css.py` and commit the result.
+
       - id: brand-typst-up-to-date
         name: brand.typ is in sync with _brand.yml
         entry: uv run generate_typst.py --check
@@ -44,4 +52,4 @@ repos:
       - id: check-yaml          # validates _brand.yml (and this file) parse
       - id: end-of-file-fixer
       - id: trailing-whitespace
-        exclude: ^brand\.css$   # generated; leave its formatting to the generator
+        exclude: ^brand(-marimo)?\.css$   # generated; leave its formatting to the generator
