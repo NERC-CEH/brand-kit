@@ -72,6 +72,17 @@ quarto use brand nerc-ceh/brand-kit
 This copies the brand files into a local `_brand/` directory (committed).
 Re-run to re-sync when the brand changes; Quarto prompts per file before overwriting.
 
+On websites, the navbar and footer are black in both light and dark mode.
+Set the navbar logo to the white wordmark, because the default is the black icon in light mode:
+
+```yaml
+# _quarto.yml
+website:
+  navbar:
+    logo: _brand/logos/logo-dark.svg
+    logo-alt: UK Centre for Ecology & Hydrology logo
+```
+
 ### Zensical / Sphinx / MkDocs (CSS-based)
 
 These consume the generated `brand.css`.
@@ -79,7 +90,7 @@ They have no Sass pipeline, so the brand is delivered as CSS custom properties.
 
 1. Fetch `brand.css` at a pinned tag into your site (e.g. `docs/stylesheets/`):
    ```sh
-   curl -sSfL https://raw.githubusercontent.com/NERC-CEH/brand-kit/v1.0.0/brand.css \
+   curl -sSfL https://raw.githubusercontent.com/NERC-CEH/brand-kit/v0.1.0/brand.css \
      -o docs/stylesheets/brand.css
    ```
    Treat the fetched file as vendored — gitignore it and don't hand-edit it.
