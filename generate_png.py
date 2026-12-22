@@ -14,6 +14,11 @@ What it renders, each at PNG_HEIGHT pixels tall:
 icon.svg is drawn in `currentColor`, which has no value outside a page, so
 the fill is substituted before rendering.
 
+The fixed-colour logos are used as images, so they must also declare a `width`
+and `height` equal to their `viewBox` dimensions. Without them the logo
+collapses to nothing in some layouts, such as the Quarto navbar. Both modes
+fail if they are missing or wrong.
+
 `--check` compares pixels rather than bytes, with a small tolerance, because
 the rasteriser can differ by a shade or two between platforms.
 
@@ -25,6 +30,7 @@ Usage:
 import argparse
 import io
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import resvg_py
@@ -50,10 +56,23 @@ TARGETS = {
 }
 
 
+def check_intrinsic_size(source, svg):
+    """Reject an SVG whose width and height don't equal its viewBox size."""
+    root = ET.fromstring(svg)
+    expected = tuple(root.get("viewBox").split()[2:])
+    if (root.get("width"), root.get("height")) != expected:
+        raise ValueError(
+            f'{source} needs width="{expected[0]}" height="{expected[1]}" '
+            "to match its viewBox"
+        )
+
+
 def render(source, fill):
     """Render one SVG in logos/ to PNG bytes."""
     svg = (LOGOS / source).read_text()
-    if fill is not None:
+    if fill is None:
+        check_intrinsic_size(source, svg)
+    else:
         if CURRENT_COLOR not in svg:
             raise ValueError(f"{source} has no `{CURRENT_COLOR}` to substitute")
         svg = svg.replace(CURRENT_COLOR, f"fill:{fill}")

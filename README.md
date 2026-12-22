@@ -66,11 +66,22 @@ The brand is not expected to change very often, so the idea is to for consumers 
 Quarto reads `_brand.yml` natively. Pull it (and the logo assets) into a consumer project with:
 
 ```sh
-quarto use brand nerc-ceh/brand-kit
+quarto use brand nerc-ceh/brand-kit@v0.1.1
 ```
 
 This copies the brand files into a local `_brand/` directory (committed).
-Re-run to re-sync when the brand changes; Quarto prompts per file before overwriting.
+To update, re-run with a newer tag; Quarto prompts per file before overwriting.
+
+On websites, the navbar and footer are black in both light and dark mode.
+Set the navbar logo to the white wordmark, because the default is the black icon in light mode:
+
+```yaml
+# _quarto.yml
+website:
+  navbar:
+    logo: _brand/logos/logo-dark.svg
+    logo-alt: UK Centre for Ecology & Hydrology logo
+```
 
 ### Zensical / Sphinx / MkDocs (CSS-based)
 
@@ -79,7 +90,7 @@ They have no Sass pipeline, so the brand is delivered as CSS custom properties.
 
 1. Fetch `brand.css` at a pinned tag into your site (e.g. `docs/stylesheets/`):
    ```sh
-   curl -sSfL https://raw.githubusercontent.com/NERC-CEH/brand-kit/v1.0.0/brand.css \
+   curl -sSfL https://raw.githubusercontent.com/NERC-CEH/brand-kit/v0.1.1/brand.css \
      -o docs/stylesheets/brand.css
    ```
    Treat the fetched file as vendored — gitignore it and don't hand-edit it.

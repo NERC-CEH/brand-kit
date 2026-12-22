@@ -175,3 +175,15 @@ typography:
 
   link:
     decoration: underline  # or "none"
+
+# Tool-specific settings with no brand.yml field of their own.
+defaults:
+  bootstrap:
+    defaults:
+      # Quarto otherwise uses `primary`, which suits links but not the navbar.
+      # These apply in both light and dark mode.
+      navbar-bg: $brand-black
+      navbar-fg: $brand-white
+      navbar-hl: $brand-data
+      footer-bg: $brand-black
+      footer-fg: $brand-white
